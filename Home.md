@@ -22,3 +22,14 @@ if exist "%InstallDir%\MSBuild\15.0\Bin\MSBuild.exe" (
 ```
 
 You can find more [[examples|Examples]] in our wiki.
+
+## Related
+
+We have a number of related projects designed for certain use-cases and that also serve as an example of how to use both the native and managed query APIs.
+
+* [Samples](https://github.com/Microsoft/vs-setup-samples)
+  Samples in various programming languages that demonstrates how developers can use the new Visual Studio setup query API.
+* [VSIXBootstrapper](https://github.com/Microsoft/vsixbootstrapper)
+  An installer that can be chained with other packages to locate the latest VSIXInstaller.exe to use for installing VSIX extensions
+* [VSSetup.PowerShell](https://github.com/Microsoft/vssetup.powershell)
+  PowerShell module to interact with Visual Studio Setup

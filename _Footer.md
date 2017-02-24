@@ -1,0 +1,1 @@
+_Copyright (C) Microsoft Corporation. All rights reserved. Licensed under the MIT license. See [LICENSE.txt](https://github.com/Microsoft/vswhere/raw/develop/LICENSE.txt) in the project root for license information._

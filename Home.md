@@ -1,0 +1,24 @@
+_vswhere.exe_ is a single-file, native executable you can download or redistribute with your build and deployment environments to locate Visual Studio or other products installed with the new installer for Visual Studio 2017.
+
+By default it will find all complete and launchable (i.e. may have errors but otherwise usable) instances of Visual Studio and return all basic properties in plain text. There are several options to using this program to dictate which products to search, what workloads or components are required, what versions you want, and even the output format. Run the following command to see usage.
+
+```batch
+vswhere -?
+```
+
+## Examples
+
+If you wanted to find MSBuild - now installed under the Visual Studio 2017 and newer installation root - you could script a command like the following to find the latest version installed.
+```batch
+@echo off
+
+for /f "usebackq tokens=1* delims=: " %%i in (`vswhere -latest -requires Microsoft.Component.MSBuild`) do (
+  if /i "%%i"=="installationPath" set InstallDir=%%j
+)
+
+if exist "%InstallDir%\MSBuild\15.0\Bin\MSBuild.exe" (
+  "%InstallDir%\MSBuild\15.0\Bin\MSBuild.exe" %*
+)
+```
+
+You can find more [[examples|Examples]] in our wiki.

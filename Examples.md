@@ -21,6 +21,18 @@ if exist "%InstallDir%\MSBuild\15.0\Bin\MSBuild.exe" (
 )
 ```
 
+Starting with version 1.0.32, you can simplify this command in scripts to return only the property - like `installationPath` - you need.
+
+```batch
+@echo off
+
+set pre=Microsoft.VisualStudio.Product.
+set ids=%pre%Community %pre%Professional %pre%Enterprise %pre%BuildTools
+for /f "usebackq" %%i in (`vswhere -latest -products %ids% -requires Microsoft.Component.MSBuild -property installationPath`) do (
+  set InstallDir=%%j
+)
+```
+
 ### PowerShell
 ```powershell
 $ids = 'Community', 'Professional', 'Enterprise', 'BuildTools' | foreach { 'Microsoft.VisualStudio.Product.' + $_ }
@@ -32,6 +44,13 @@ $path = join-path $instance.installationPath 'MSBuild\15.0\Bin\MSBuild.exe'
 if (test-path $path) {
   & $path $args
 }
+```
+
+Starting with version 1.0.32, you can simplify this command to return just the property - like `installationPath` - you require.
+
+```powershell
+$ids = 'Community', 'Professional', 'Enterprise', 'BuildTools' | foreach { 'Microsoft.VisualStudio.Product.' + $_ }
+$path = vswhere -latest -products $ids -requires 'Microsoft.Component.MSBuild' -property installationPath
 ```
 
 In each of these examples, you can pass `-version "[15.0,16.0)"` to limit the instances to just 15.0; otherwise, with future versions of VS you may want to test for different major and minor numbers under the "MSBuild" directory.

@@ -6,6 +6,8 @@ By default it will find all complete and launchable (i.e. may have errors but ot
 vswhere -?
 ```
 
+The program can emit localized text to the console using Unicode, but redirecting to a file or piping to another program may require special handling. See our tips on [[encoding|Encoding]] for more detail.
+
 ## Examples
 
 If you wanted to find MSBuild - now installed under the Visual Studio 2017 and newer installation root - you could script a command like the following to find the latest version installed.

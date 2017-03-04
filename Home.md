@@ -8,6 +8,10 @@ vswhere -?
 
 The program can emit localized text to the console using Unicode, but redirecting to a file or piping to another program may require special handling. See our tips on [[encoding|Encoding]] for more detail.
 
+## Installing
+
+You can download _vswhere.exe_ from our [releases](https://github.com/Microsoft/vswhere/releases) page and redistribute it, or you can install it using a number of [[other options|Installing]].
+
 ## Examples
 
 If you wanted to find MSBuild - now installed under the Visual Studio 2017 and newer installation root - you could script a command like the following to find the latest version installed.

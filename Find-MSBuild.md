@@ -3,6 +3,9 @@
 MSBuild is an optional component for Visual Studio and also installed with Build Tools. By default, _vswhere_ will look for Community, Professional, and Enterprise editions of Visual Studio but you can optionally pass a list of products to search.
 
 ### Batch
+
+Note below that the samples are written as if in a batch script, which requires escaping "%" with another "%" which is why you see "%%i". If you were typing this in the command prompt you would use only one "%" like "%i".
+
 ```batch
 @echo off
 
@@ -34,8 +37,8 @@ Starting with version 1.0.40 it gets even more simple.
 ```batch
 @echo off
 
-for /f "usebackq" %%I in (`vswhere -latest -products * -requires Microsoft.Component.MSBuild -property installationPath`) do (
-  set InstallDir=%%j
+for /f "usebackq" %%i in (`vswhere -latest -products * -requires Microsoft.Component.MSBuild -property installationPath`) do (
+  set InstallDir=%%i
 )
 ```
 

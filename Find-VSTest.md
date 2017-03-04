@@ -6,6 +6,8 @@ Starting with version 1.0.40, you can easily find the root path of the latest in
 
 You can find the root of VS similar to [[finding MSBuild|Find MSBuild]].
 
+Note below that the samples are written as if in a batch script, which requires escaping "%" with another "%" which is why you see "%%i". If you were typing this in the command prompt you would use only one "%" like "%i".
+
 ```batch
 @echo off
 
@@ -17,3 +19,22 @@ if exist "%InstallDir%\Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.
   call "%InstallDir%\Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.console.exe" %*
 )
 ```
+
+## PowerShell
+
+You can do something similar in PowerShell but without having to parse the output yourself using the `for` command.
+
+```powershell
+function Invoke-VSTest {
+  $ErrorActionPreference = 'Stop'
+
+  $path = vswhere -latest -products * -requires Microsoft.VisualStudio.PackageGroup.TestTools.Core -property installationPath
+  $path = join-path $path 'Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.console.exe'
+
+  if (test-path $path) {
+    & $path $args
+  }
+}
+```
+
+This example is wrapped in a nice little function that will pass arguments through to _vstest.console.exe_.

@@ -27,8 +27,12 @@ Starting with version 1.0.32, you can simplify this command in scripts to return
 
 set pre=Microsoft.VisualStudio.Product.
 set ids=%pre%Community %pre%Professional %pre%Enterprise %pre%BuildTools
-for /f "usebackq" %%i in (`vswhere -latest -products %ids% -requires Microsoft.Component.MSBuild -property installationPath`) do (
-  set InstallDir=%%j
+for /f "usebackq tokens=*" %%i in (`vswhere -latest -products %ids% -requires Microsoft.Component.MSBuild -property installationPath`) do (
+  set InstallDir=%%i
+)
+
+if exist "%InstallDir%\MSBuild\15.0\Bin\MSBuild.exe" (
+  "%InstallDir%\MSBuild\15.0\Bin\MSBuild.exe" %*
 )
 ```
 
@@ -37,8 +41,12 @@ Starting with version 1.0.40 it gets even more simple.
 ```batch
 @echo off
 
-for /f "usebackq" %%i in (`vswhere -latest -products * -requires Microsoft.Component.MSBuild -property installationPath`) do (
+for /f "usebackq tokens=*" %%i in (`vswhere -latest -products * -requires Microsoft.Component.MSBuild -property installationPath`) do (
   set InstallDir=%%i
+)
+
+if exist "%InstallDir%\MSBuild\15.0\Bin\MSBuild.exe" (
+  "%InstallDir%\MSBuild\15.0\Bin\MSBuild.exe" %*
 )
 ```
 
@@ -60,12 +68,18 @@ Starting with version 1.0.32, you can simplify this command to return just the p
 ```powershell
 $ids = 'Community', 'Professional', 'Enterprise', 'BuildTools' | foreach { 'Microsoft.VisualStudio.Product.' + $_ }
 $path = vswhere -latest -products $ids -requires 'Microsoft.Component.MSBuild' -property installationPath
+if (test-path $path) {
+  & $path $args
+}
 ```
 
 Starting with version 1.0.40 it gets even more simple.
 
 ```powershell
 $path = vswhere -latest -products * -requires Microsoft.Component.MSBuild -property installationPath
+if (test-path $path) {
+  & $path $args
+}
 ```
 
 The asterisk indicates to search all products. It is not, however, a wildcard for pattern matching.

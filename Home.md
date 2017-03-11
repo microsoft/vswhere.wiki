@@ -27,6 +27,17 @@ if exist "%InstallDir%\MSBuild\15.0\Bin\MSBuild.exe" (
 )
 ```
 
+**New** with version 1.0.50 you can also include Visual Studio 2010 and newer to get the `installationPath`. You will not be able to get as much information as for Visual Studio 2017 and newer.
+
+You could, for example, find _devenv.exe_ for VS2010 or newer even if you don't have Visual Studio 2017 or newer installed.
+
+```powershell
+$path = vswhere -legacy -latest -property installationPath
+if (test-path "$path\Common7\IDE\devenv.exe") {
+  & "$path\Common7\IDE\devenv.exe" $args
+}
+```
+
 You can find more [[examples|Examples]] in our wiki.
 
 ## Related

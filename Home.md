@@ -15,11 +15,12 @@ You can download _vswhere.exe_ from our [releases](https://github.com/Microsoft/
 ## Examples
 
 If you wanted to find MSBuild - now installed under the Visual Studio 2017 and newer installation root - you could script a command like the following to find the latest version installed.
+
 ```batch
 @echo off
 
-for /f "usebackq tokens=1* delims=: " %%i in (`vswhere -latest -requires Microsoft.Component.MSBuild`) do (
-  if /i "%%i"=="installationPath" set InstallDir=%%j
+for /f "usebackq tokens=*" %%i in (`vswhere -latest -version "[15.0,16.0)" -requires Microsoft.Component.MSBuild -property installationPath`) do (
+  set InstallDir=%%i
 )
 
 if exist "%InstallDir%\MSBuild\15.0\Bin\MSBuild.exe" (
@@ -29,7 +30,7 @@ if exist "%InstallDir%\MSBuild\15.0\Bin\MSBuild.exe" (
 
 **New** with version 1.0.50 you can also include Visual Studio 2010 and newer to get the `installationPath`. You will not be able to get as much information as for Visual Studio 2017 and newer.
 
-You could, for example, find _devenv.exe_ for VS2010 or newer even if you don't have Visual Studio 2017 or newer installed.
+You could, for example, find and launch _devenv.exe_ for VS2010 or newer even if you don't have Visual Studio 2017 or newer installed.
 
 ```powershell
 $path = vswhere -legacy -latest -property installationPath

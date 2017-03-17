@@ -68,8 +68,11 @@ Starting with version 1.0.32, you can simplify this command to return just the p
 ```powershell
 $ids = 'Community', 'Professional', 'Enterprise', 'BuildTools' | foreach { 'Microsoft.VisualStudio.Product.' + $_ }
 $path = vswhere -latest -products $ids -requires 'Microsoft.Component.MSBuild' -property installationPath
-if (test-path $path) {
-  & $path $args
+if ($path) {
+  $path = join-path $path 'MSBuild\15.0\Bin\MSBuild.exe'
+  if (test-path $path) {
+    & $path $args
+  }
 }
 ```
 
@@ -77,8 +80,11 @@ Starting with version 1.0.40 it gets even more simple.
 
 ```powershell
 $path = vswhere -latest -products * -requires Microsoft.Component.MSBuild -property installationPath
-if (test-path $path) {
-  & $path $args
+if ($path) {
+  $path = join-path $path 'MSBuild\15.0\Bin\MSBuild.exe'
+  if (test-path $path) {
+    & $path $args
+  }
 }
 ```
 

@@ -6,3 +6,5 @@ The following are merely useful examples for a variety of targeted scenarios. Co
 * [[Find VSTest]]
 
 For each of these examples, all versions of Visual Studio or other installed products instance are searched. You can always pass `-version [15.0,16.0)` to limit your searches to a particular version. In this example, only 15.x versions will be searched.
+
+For a list of what is supported to pass to `-requires`, browse the [workload and component IDs](https://docs.microsoft.com/en-us/visualstudio/install/workload-and-component-ids) on MSDN.

@@ -10,7 +10,9 @@ The program can emit localized text to the console using Unicode, but redirectin
 
 ## Installing
 
-You can download _vswhere.exe_ from our [releases](https://github.com/Microsoft/vswhere/releases) page and redistribute it, or you can install it using a number of [[other options|Installing]].
+[Starting with Visual Studio 15.2 (26418.1 Preview)](https://blogs.msdn.microsoft.com/heaths/2017/04/21/vswhere-is-now-installed-with-visual-studio-2017/) _vswhere.exe_ is installed in _%ProgramFiles(x86)%\Microsoft Visual Studio\Installer_ (use _%ProgramFiles%_ in a 32-bit program prior to Windows 10). This is a fixed location that will be maintained.
+
+You can also download _vswhere.exe_ from our [releases](https://github.com/Microsoft/vswhere/releases) page and redistribute it, or you can install it using a number of [[other options|Installing]]. This may be helpful when you cannot rely on Visual Studio being installed to determine its location or want to support older versions including RTM.
 
 ## Examples
 
@@ -19,7 +21,7 @@ If you wanted to find MSBuild - now installed under the Visual Studio 2017 and n
 ```batch
 @echo off
 
-for /f "usebackq tokens=*" %%i in (`vswhere -latest -version "[15.0,16.0)" -requires Microsoft.Component.MSBuild -property installationPath`) do (
+for /f "usebackq delims=" %%i in (`vswhere -latest -version "[15.0,16.0)" -requires Microsoft.Component.MSBuild -property installationPath`) do (
   set InstallDir=%%i
 )
 

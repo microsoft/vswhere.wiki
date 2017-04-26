@@ -1,4 +1,6 @@
-There are a number of options currently available to download or install _vswhere.exe_.
+[Starting with Visual Studio 15.2 (26418.1 Preview)](https://blogs.msdn.microsoft.com/heaths/2017/04/21/vswhere-is-now-installed-with-visual-studio-2017/) _vswhere.exe_ is installed in _%ProgramFiles(x86)%\Microsoft Visual Studio\Installer_ (use _%ProgramFiles%_ in a 32-bit program prior to Windows 10). This is a fixed location that will be maintained.
+
+If you cannot rely on Visual Studio being installed or want to support older versions before _vswhere.exe_ was installed by default, there are a number of options currently available to download or install _vswhere.exe_.
 
 * You can download and redistribute it from our [releases](https://github.com/Microsoft/vswhere/releases) page.
 * You can download it as a [NuGet package][nuget].

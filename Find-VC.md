@@ -36,6 +36,9 @@ for /f "usebackq tokens=*" %%i in (`vswhere -latest -products * -requires Micros
 
 if exist "%InstallDir%\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt" (
   set /p Version=<"%InstallDir%\VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt"
+
+  rem Trim
+  set Version=!Version: =!
 )
 
 if not "%Version%"=="" (

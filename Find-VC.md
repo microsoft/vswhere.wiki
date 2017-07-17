@@ -46,3 +46,48 @@ if not "%Version%"=="" (
   "%InstallDir%\VC\Tools\MSVC\%Version%\bin\HostX64\x64\cl.exe" %*
 )
 ```
+
+## PowerShell
+
+You can accomplish the tasks with PowerShell relatively easy. In the first example where the environment is set up from a script you must capture the environment variables.
+
+```powershell
+$path = vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+if ($path) {
+    $path = join-path $path 'Common7\Tools\vsdevcmd.bat'
+    if (test-path $path) {
+        cmd /s /c """$path"" $args && set" | where { $_ -match '(\w+)=(.*)' } | foreach {
+            $null = new-item -force -path "Env:\$($Matches[1])" -value $Matches[2]
+        }
+    }
+}
+```
+
+In contrast, the second example is straight forward and easy to add parsing of arguments.
+
+```powershell
+[CmdletBinding()]
+param (
+  [Parameter()]
+  $Arch = 'x64',
+
+  [Parameter()]
+  $HostArch = 'x64',
+
+  [Parameter(ValueFromRemainingArguments=$true)]
+  $Arguments
+)
+
+$installDir = vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+if ($installDir) {
+  $path = join-path $installDir 'VC\Auxiliary\Build\Microsoft.VCToolsVersion.default.txt'
+  if (test-path $path) {
+    $version = gc -raw $path
+    if ($version) {
+      $version = $version.Trim()
+      $path = join-path $installDir "VC\Tools\MSVC\$version\bin\Host$HostArch\$Arch\cl.exe"
+      & $path $Arguments
+    }
+  }
+}
+```

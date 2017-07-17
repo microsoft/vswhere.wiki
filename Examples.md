@@ -3,6 +3,7 @@ _vswhere.exe_ has been designed to be a flexible option to finding Visual Studio
 The following are merely useful examples for a variety of targeted scenarios. Contributions via pull requests for other common scenarios are welcome.
 
 * [[Find MSBuild]]
+* [[Find VC]]
 * [[Find VSTest]]
 
 For each of these examples, all versions of Visual Studio or other installed products instance are searched. You can always pass `-version [15.0,16.0)` to limit your searches to a particular version. In this example, only 15.x versions will be searched.

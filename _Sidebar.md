@@ -2,5 +2,6 @@
 * [[Installing]]
 * [[Examples]]
   * [[Find MSBuild]]
+  * [[Find VC]]
   * [[Find VSTest]]
 * [[Encoding]]

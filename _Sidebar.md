@@ -4,4 +4,5 @@
   * [[Find MSBuild]]
   * [[Find VC]]
   * [[Find VSTest]]
+  * [[Start Developer Command Prompt]]
 * [[Encoding]]

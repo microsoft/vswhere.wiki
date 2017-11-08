@@ -10,6 +10,8 @@ If you cannot rely on Visual Studio being installed or want to support older ver
 
 Build systems or code projects that want to redistribute _vswhere.exe_ might find the [NuGet package][nuget] a good option. NuGet will download and extract it based either on your `-OutputDirectory` parameter value or into a solution's _packages_ directory. For ease of use, installing the package into one or more projects in a solution will automatically include _vswhere.props_ which defines a `VSWhereDir` MSBuild property you can use in your project however you like.
 
+You can also use _vswhere.exe_ globally by including a package reference to it in `$(SolutionDir)\.nuget\packages.config` and adding some scripts to your repo to locate and run _vswhere.exe_ as shown in the [vs-setup-samples](https://github.com/Microsoft/vs-setup-samples/commit/80426ad4ba10b7901c69ac0fc914317eb65deabf) repository.
+
 ## Chocolatey
 
 The very same [NuGet package][nuget] can be installed with [Chocolatey][]. If you have [Chocolatey][] installed, you can install the package for all users - which will automatically add the package to your `PATH` - like so.

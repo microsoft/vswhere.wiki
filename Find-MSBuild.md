@@ -4,6 +4,8 @@ MSBuild is an optional component for Visual Studio and also installed with Build
 
 The following examples use the latest [release](/Microsoft/vswhere/releases). For examples that work with older releases, please view the [history](/Microsoft/vswhere/wiki/Find-MSBuild/_history) of this page.
 
+With Visual Studio 2017 Update 2 or newer installed, you can find _vswhere_ at _%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe_, or to make sure it's always available in your repo see [[Installing]] for an option using NuGet.
+
 ### Batch
 
 Note below that the examples are written as if in a batch script, which requires escaping "%" with another "%" which is why you see "%%i". If you were typing this in the command prompt you would use only one "%" like "%i".

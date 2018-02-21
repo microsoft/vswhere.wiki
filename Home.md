@@ -8,6 +8,8 @@ vswhere -?
 
 The program can emit localized text to the console using Unicode, but redirecting to a file or piping to another program may require special handling. See our tips on [[encoding|Encoding]] for more detail.
 
+Read our [[FAQ]] for more information.
+
 ## Installing
 
 [Starting with Visual Studio 15.2 (26418.1 Preview)](https://blogs.msdn.microsoft.com/heaths/2017/04/21/vswhere-is-now-installed-with-visual-studio-2017/) _vswhere.exe_ is installed in _%ProgramFiles(x86)%\Microsoft Visual Studio\Installer_ (use _%ProgramFiles%_ in a 32-bit program prior to Windows 10). This is a fixed location that will be maintained.

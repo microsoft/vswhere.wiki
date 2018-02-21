@@ -6,3 +6,4 @@
   * [[Find VSTest]]
   * [[Start Developer Command Prompt]]
 * [[Encoding]]
+* [[FAQ]]

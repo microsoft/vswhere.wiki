@@ -55,3 +55,5 @@ PS C:\> $description = vswhere -property description -latest
 ```
 
 As with _cmd_, _%TEMP%\description.txt_ will now contain properly localized text as well as the `$description` variable.
+
+Note that PowerShell will always output Unicode text when redirected to a file. The `[Console]::OutputEncoding` will help transcode text, but the resulting file will always be Unicode. It is for this reason that, for example, the XML format does not emit an `encoding` preprocessor attribute: it would be incorrect to specify `encoding="utf-8"` when the file itself is Unicode.

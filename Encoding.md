@@ -1,6 +1,22 @@
-_vswhere_ will print localized text in Unicode to a console, but like our native compilers when printing text redirected to a file will use the console code page. Even if Windows is localized, the OEM code page of the console might still be 437, which is equivalent to Windows code page 1252 consisting, primarily, of Western European characters.
+_vswhere_ will print localized text in Unicode to a console, but like our native compilers when printing text redirected to a file will use the console code page by default. Even if Windows is localized, the OEM code page of the console might still be 437, which is equivalent to Windows code page 1252 consisting, primarily, of Western European characters.
 
-You can work around this by changing the console code page and output encoding, depending on your console environment.
+You can work around this by passing `-utf8` to _vswhere_ 2.5 or newer, or changing the console code page and output encoding, depending on your console environment.
+
+## Forcing UTF8
+
+Using Node.js as an example, you can force UTF8 output regardless of the system code page.
+
+```javascript
+const cp = require('child_process');
+cp.execFile('vswhere.exe', ['-latest', '-format', 'json', '-utf8'], (err, stdout, stderr) => {
+  var instances = JSON.parse(stdout);
+  if (instances.length > 0) {
+    console.log(instances[0].description);
+  }
+});
+```
+
+Note that in this example, since you're printing to the console, the active code page must still be compatible with the expected output encoding or text may not render correctly. The active code page should not matter, however, if you're not printing any localized text to the console.
 
 ## Windows command interpreter
 
@@ -18,9 +34,11 @@ C:\> vswhere -property description -latest > %TEMP%\description.txt
 
 Without changing the code page - unless your fallback system code page was already set to 1251 (OEM code page 866) - _%TEMP%\description.txt_ would contain garbled text.
 
+Note that even when passing `-utf8` text still may not render correctly in the console host unless you run `chcp <code page>` to a code page compatible with the expected output encoding; however, if redirecting to a file or piping to another command UTF8 encoding will be used.
+
 ## Windows PowerShell
 
-With PowerShell the process is much the same, except that you also need to set the `[Console]::OutputEncoding` to either Unicode or the same ANSI code page.
+With PowerShell the process is much the same, except that you also need to set the `[Console]::OutputEncoding` to either Unicode, UTF8, or the same ANSI code page.
 
 ```
 PS C:\> vswhere -property description -latest

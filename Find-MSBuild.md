@@ -6,7 +6,7 @@ The following examples use the latest [release](/Microsoft/vswhere/releases). Fo
 
 With Visual Studio 2017 Update 2 or newer installed, you can find _vswhere_ at _%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe_, or to make sure it's always available in your repo see [[Installing]] for an option using NuGet.
 
-Starting in Visual Studio 2019 Preview, MSBuild will use "Current" instead of the major version number to make it easier to invoke for different versions. This is reflected in the examples below that fall back to "15.0" to support Visual Studio 2017 and Build Tools for Visual Studio 2017.
+Starting in Visual Studio 2019 Preview, MSBuild will use "Current" instead of the major version number to make it easier to invoke for different versions. Starting with our latest release, you can find either version with a single command. If you want to also support prerelease versions, pass `-prerelease` to the _vswhere_ command as well.
 
 ### Batch
 
@@ -16,17 +16,10 @@ Note below that the examples are written as if in a batch script, which requires
 @echo off
 setlocal enabledelayedexpansion
 
-for /f "usebackq tokens=*" %%i in (`vswhere -latest -prerelease -products * -requires Microsoft.Component.MSBuild -property installationPath`) do (
-  set InstallDir=%%i
+for /f "usebackq tokens=*" %%i in (`vswhere -latest -requires Microsoft.Component.MSBuild -find MSBuild\**\Bin\MSBuild.exe`) do (
+  "%%i" %*
+  exit /b !errorlevel!
 )
-
-set tool="!InstallDir!\MSBuild\Current\Bin\MSBuild.exe"
-if not exist !tool! (
-  set tool="!InstallDir!\MSBuild\15.0\Bin\MSBuild.exe"
-  if not exist !tool! exit /b 2
-)
-
-!tool! %*
 ```
 
 ### PowerShell
@@ -34,16 +27,9 @@ if not exist !tool! (
 The following examples are equivalent to those above but written for PowerShell.
 
 ```powershell
-$path = vswhere -latest -prerelease -products * -requires Microsoft.Component.MSBuild -property installationPath
+$path = vswhere -latest -requires Microsoft.Component.MSBuild -find MSBuild\**\Bin\MSBuild.exe | select-object -first 1
 if ($path) {
-  $tool = join-path $path 'MSBuild\Current\Bin\MSBuild.exe'
-  if (-not (test-path $tool)) {
-    $tool = join-path $path 'MSBuild\15.0\Bin\MSBuild.exe'
-    if (-not (test-path $tool)) {
-      throw 'Failed to find MSBuild'
-    }
-  }
-  & $tool $args
+  & $path $args
 }
 ```
 

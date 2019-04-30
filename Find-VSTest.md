@@ -18,7 +18,7 @@ Note below that the examples are written as if in a batch script, which requires
 ```batch
 @echo off
 
-for /f "usebackq" %%i in (`vswhere -latest -products * -requires Microsoft.VisualStudio.PackageGroup.TestTools.Core -property installationPath`) do (
+for /f "usebackq" %%i in (`vswhere -latest -products * -requires Microsoft.VisualStudio.Workload.ManagedDesktop Microsoft.VisualStudio.Workload.Web -requiresAny -property installationPath`) do (
   set InstallDir=%%i
 )
 
@@ -35,7 +35,7 @@ You can do something similar in PowerShell but without having to parse the outpu
 function Invoke-VSTest {
   $ErrorActionPreference = 'Stop'
 
-  $path = vswhere -latest -products * -requires Microsoft.VisualStudio.PackageGroup.TestTools.Core -property installationPath
+  $path = vswhere -latest -products * -requires Microsoft.VisualStudio.Workload.ManagedDesktop Microsoft.VisualStudio.Workload.Web -requiresAny -property installationPath
   $path = join-path $path 'Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.console.exe'
 
   if (test-path $path) {

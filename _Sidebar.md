@@ -3,6 +3,7 @@
 * [[Examples]]
   * [[Find MSBuild]]
   * [[Find VC]]
+  * [[Find VSIXInstaller]]
   * [[Find VSTest]]
   * [[Start Developer Command Prompt]]
 * [[Encoding]]

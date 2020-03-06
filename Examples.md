@@ -4,6 +4,7 @@ The following are merely useful examples for a variety of targeted scenarios. Co
 
 * [[Find MSBuild]]
 * [[Find VC]]
+* [[Find VSIXInstaller]]
 * [[Find VSTest]]
 * [[Start Developer Command Prompt]]
 

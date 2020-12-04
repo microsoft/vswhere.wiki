@@ -14,7 +14,7 @@ for /f "usebackq tokens=*" %%i in (`vswhere -latest -products * -requires Micros
 )
 
 if exist "%InstallDir%\Common7\Tools\vsdevcmd.bat" (
-  "%InstallDir%\Common7\Tools\vsdevcmd.bat %*
+  "%InstallDir%\Common7\Tools\vsdevcmd.bat" %*
 )
 ```
 

@@ -6,5 +6,6 @@
   * [[Find VSIXInstaller]]
   * [[Find VSTest]]
   * [[Start Developer Command Prompt]]
+  * [[Use .vsconfig File]]
 * [[Encoding]]
 * [[FAQ]]

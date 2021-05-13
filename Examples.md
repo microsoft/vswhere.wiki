@@ -7,6 +7,7 @@ The following are merely useful examples for a variety of targeted scenarios. Co
 * [[Find VSIXInstaller]]
 * [[Find VSTest]]
 * [[Start Developer Command Prompt]]
+* [[Use .vsconfig File]]
 
 For each of these examples, all versions of Visual Studio or other installed products instance are searched. You can always pass `-version [15.0,16.0)` to limit your searches to a particular version. In this example, only 15.x versions will be searched. The version range syntax is the same as that used by both [VSIX](https://docs.microsoft.com/visualstudio/extensibility/vsix-extension-schema-2-0-reference?view=vs-2019#dependencies-element) and [NuGet](https://docs.microsoft.com/nuget/create-packages/dependency-versions#version-ranges), and described below:
 

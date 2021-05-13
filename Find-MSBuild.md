@@ -6,7 +6,7 @@ With Visual Studio 2017 Update 2 or newer installed, you can find _vswhere_ at _
 
 Starting in Visual Studio 2019 Preview, MSBuild will use "Current" instead of the major version number to make it easier to invoke for different versions. Starting with our latest release, you can find either version with a single command. If you want to also support prerelease versions, pass `-prerelease` to the _vswhere_ command as well.
 
-### Batch
+## Batch
 
 Note below that the examples are written as if in a batch script, which requires escaping "%" with another "%" which is why you see "%%i". If you were typing this in the command prompt you would use only one "%" like "%i".
 
@@ -20,7 +20,7 @@ for /f "usebackq tokens=*" %%i in (`vswhere -latest -requires Microsoft.Componen
 )
 ```
 
-### PowerShell
+## PowerShell
 
 The following examples are equivalent to those above but written for PowerShell.
 

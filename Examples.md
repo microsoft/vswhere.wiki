@@ -22,3 +22,29 @@ For each of these examples, all versions of Visual Studio or other installed pro
 * If the maximum version is not specified, it's equivalent to `65535.65535.65535.65535`.
 
 For a list of what is supported to pass to `-requires`, browse the [workload and component IDs](https://aka.ms/vs/workloads) on MSDN.
+
+## Escape versions in batch scripts
+
+The version range may cause issues in batch scripts when used in `for` loops and needs to be escaped. Following are two approaches:
+
+* When hardcoding a version, you can use `^` to escape `,`, `(`, and `)`:
+
+  ```batch
+  @echo off
+  set toolpath="%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
+  for /f "usebackq tokens=*" %%i in (`%toolpath% -version [15^,17^) -property installationPath`) do (
+    echo %%i
+  )
+  ```
+
+* If the version is defined as a variable, you can use delayed expansion:
+
+  ```batch
+  @echo off
+  setlocal enabledelayedexpansion
+  set toolpath="%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
+  set version=[15,17)
+  for /f "usebackq tokens=*" %%i in (`%toolpath% -version !version! -property installationPath`) do (
+    echo %%i
+  )
+  ```

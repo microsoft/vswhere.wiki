@@ -4,6 +4,14 @@ If you cannot rely on Visual Studio being installed or want to support older ver
 
 * You can download and redistribute it from our [releases](https://github.com/Microsoft/vswhere/releases) page.
 * You can download it as a [NuGet package][nuget].
+* You can install it using `winget` version 1.3 or newer:
+  ```pwsh
+  winget install Microsoft.VisualStudio.Locator
+  ```
+* You can install it using [scoop]:
+  ```pwsh
+  scoop install vswhere
+  ```
 * You can [install][choco] it using [Chocolatey][].
 
 ## NuGet
@@ -38,3 +46,4 @@ You can upgrade the package using `choco upgrade vswhere`, or run `install-packa
 [nuget]: https://www.nuget.org/packages/vswhere
 [choco]: https://chocolatey.org/packages/vswhere
 [Chocolatey]: https://chocolatey.org
+[scoop]: https://scoop.sh

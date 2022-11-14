@@ -7,5 +7,6 @@
   * [[Find VSTest]]
   * [[Start Developer Command Prompt]]
   * [[Use .vsconfig File]]
+* [[Versions]]
 * [[Encoding]]
 * [[FAQ]]

@@ -10,3 +10,22 @@ The following are merely useful examples for a variety of targeted scenarios. Co
 * [[Use .vsconfig File]]
 
 For each of these examples, all versions of Visual Studio or other installed products instance are searched. You can always pass `-version [15.0,16.0)` to limit your searches to a particular version. In this example, only 15.x versions will be searched. Read about [[Versions]] for more ways to specify a version range.
+
+## Components
+
+To find an instance or instances that have required workloads or components installed, you can pass any number to `-requires`. By default, all specified IDs must be installed for an instance to be selected. If you want to select instances with any of those IDs installed, pass `-requiresAny`.
+
+See <https://aka.ms/vs/workloads> for a list of workloads and components with descriptions.
+
+### Wildcards
+
+New with version [3.1.1](https://github.com/microsoft/vswhere/releases/3.1.1) you can also use wildcards:
+
+* `?` matches any one character
+* `*` matches zero or more of any characters
+
+For example, if you need to find an instance with any Windows 10 SDK installed, you could call:
+
+```powershell
+vswhere -requires Microsoft.VisualStudio.Component.Windows10SDK.*
+```

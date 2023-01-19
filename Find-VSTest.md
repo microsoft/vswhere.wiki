@@ -4,7 +4,7 @@ Starting with version 1.0.40, you can easily find the root path of the latest in
 
 > **Note: ** Starting with version 2.3 you can use the new switch parameter `-requiresAny` with both of the workloads below, such that command lines below would be replaced with the following - using supported and consistent workload IDs:
 ```
-vswhere -latest -products * -requires Microsoft.VisualStudio.Workload.ManagedDesktop Microsoft.VisualStudio.Workload.Web -requiresAny -property installationPath
+vswhere -latest -products * -requires Microsoft.VisualStudio.Workload.ManagedDesktop Microsoft.VisualStudio.Workload.ManagedDesktopBuildTools Microsoft.VisualStudio.Workload.Web Microsoft.VisualStudio.Workload.WebBuildTools -requiresAny -property installationPath
 ```
 
 The following examples use the latest [release](/Microsoft/vswhere/releases). For examples that work with older releases, please view the [history](/Microsoft/vswhere/wiki/Find-MSBuild/_history) of this page.

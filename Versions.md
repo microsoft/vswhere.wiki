@@ -37,3 +37,13 @@ The version range may cause issues in batch scripts when used in `for` loops and
     echo %%i
   )
   ```
+
+## Release versions
+
+The table below lists the corresponding major version for the each year in the Visual Studio product name.
+
+Year | Version
+--- | ---
+Visual Studio 2017 | 15.0
+Visual Studio 2019 | 16.0
+Visual Studio 2022 | 17.0

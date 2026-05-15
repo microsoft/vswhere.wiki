@@ -47,3 +47,4 @@ Year | Version
 Visual Studio 2017 | 15.0
 Visual Studio 2019 | 16.0
 Visual Studio 2022 | 17.0
+Visual Studio 2026 | 18.0

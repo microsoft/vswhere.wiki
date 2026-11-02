@@ -17,6 +17,13 @@ To find an instance or instances that have required workloads or components inst
 
 See <https://aka.ms/vs/workloads> for a list of workloads and components with descriptions.
 
+You could get a list of required components from a [_.vsconfig_](https://learn.microsoft.com/visualstudio/install/import-export-installation-configurations) file in your repository e.g.,
+
+```pwsh
+$vsconfig = Get-Content .vsconfig | ConvertFrom-Json
+vswhere.exe -prerelease -latest -requires $vsconfig.components
+```
+
 ### Wildcards
 
 New with version [3.1.1](https://github.com/microsoft/vswhere/releases/3.1.1) you can also use wildcards:
